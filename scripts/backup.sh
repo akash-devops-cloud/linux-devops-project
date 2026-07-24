@@ -18,3 +18,5 @@ then
 else
     echo "$(date) - Backup failed" >> $LOG
 fi
+
+echo "$(date) - Backup process finished and archive created: $BACKUP_FILE" >> $LOG
