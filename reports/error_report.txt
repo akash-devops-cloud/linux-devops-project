@@ -1,0 +1,5 @@
+===== ERROR REPORT =====
+ERROR Database connection failed
+FAILED Payment service unavailable
+CRITICAL Server response timeout
+===== END REPORT =====
