@@ -1,0 +1,13 @@
+# Linux DevOps Project Cron Jobs
+
+# Daily backup at 2 AM
+0 2 * * * /home/akash_devops/linux-devops-project/scripts/backup.sh >> /home/akash_devops/linux-devops-project/logs/backup.log 2>&1
+
+# Cleanup old backups daily at 3 AM
+0 3 * * * /home/akash_devops/linux-devops-project/scripts/cleanup.sh >> /home/akash_devops/linux-devops-project/logs/backup.log 2>&1
+
+# Health check every hour
+0 * * * * /home/akash_devops/linux-devops-project/scripts/system_health.sh >> /home/akash_devops/linux-devops-project/logs/system_health.log 2>&1
+
+# Log monitoring every 10 minutes
+*/10 * * * * /home/akash_devops/linux-devops-project/scripts/log_monitor.sh
