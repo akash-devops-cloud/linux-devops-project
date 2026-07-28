@@ -29,6 +29,11 @@ free -h >> $REPORT
 
 echo "" >> $REPORT
 
+echo "CPU Usage:" >> $REPORT
+top -bn1 | grep "Cpu(s)" >> $REPORT
+
+echo "" >> $REPORT
+
 echo "Disk Usage:" >> $REPORT
 df -h >> $REPORT
 
