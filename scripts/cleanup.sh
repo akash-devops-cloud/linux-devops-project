@@ -3,13 +3,11 @@
 BACKUP_DIR="/home/akash_devops/linux-devops-project/backups"
 LOG="/home/akash_devops/linux-devops-project/logs/backup.log"
 
-echo "$(date) - Cleanup started" >> $LOG
+echo "$(date) - Cleanup started" >> "$LOG"
 
-find $BACKUP_DIR -type f -name "*.tar.gz" -mtime +7 -delete
-
-if [ $? -eq 0 ]
+if find "$BACKUP_DIR" -type f -name "*.tar.gz" -mtime +7 -delete
 then
-    echo "$(date) - Cleanup completed successfully" >> $LOG
+    echo "$(date) - Cleanup completed successfully" >> "$LOG"
 else
-    echo "$(date) - Cleanup failed" >> $LOG
+    echo "$(date) - Cleanup failed" >> "$LOG"
 fi

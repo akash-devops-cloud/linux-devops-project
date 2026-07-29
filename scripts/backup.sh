@@ -10,9 +10,7 @@ BACKUP_FILE="$DEST/backup_$DATE.tar.gz"
 
 echo "$(date) - Backup started" >> $LOG
 
-tar -czvf $BACKUP_FILE $SOURCE >> $LOG 2>&1
-
-if [ $? -eq 0 ]
+if tar -czvf "$BACKUP_FILE" "$SOURCE" >> "$LOG" 2>&1
 then
     echo "$(date) - Backup completed successfully" >> $LOG
 else

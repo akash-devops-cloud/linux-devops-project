@@ -1,6 +1,8 @@
 #!/bin/bash
 
 PROJECT_DIR=$(dirname "$(dirname "$0")")
+
+# shellcheck source=/dev/null
 source "$PROJECT_DIR/config/config.conf"
 
 
@@ -10,25 +12,28 @@ then
     exit 1
 fi
 
-echo "===== ERROR REPORT =====" > $REPORT
-echo "Generated: $(date)" >> $REPORT
-echo "" >> $REPORT
+{
+echo "===== ERROR REPORT ====="
+echo "Generated: $(date)"
+echo ""
 
-ERROR_COUNT=$(grep -Ec "ERROR|FAILED|CRITICAL" $LOG_FILE)
+ERROR_COUNT=$(grep -Ec "ERROR|FAILED|CRITICAL" "$LOG_FILE")
 
-echo "Total Errors Found: $ERROR_COUNT" >> $REPORT
-echo "" >> $REPORT
+echo "Total Errors Found: $ERROR_COUNT"
+echo ""
 
-echo "===== CRITICAL ERRORS =====" >> $REPORT
-grep "CRITICAL" $LOG_FILE >> $REPORT
-echo "" >> $REPORT
+echo "===== CRITICAL ERRORS ====="
+grep "CRITICAL" "$LOG_FILE"
+echo ""
 
-echo "===== FAILED ERRORS =====" >> $REPORT
-grep "FAILED" $LOG_FILE >> $REPORT
-echo "" >> $REPORT
+echo "===== FAILED ERRORS ====="
+grep "FAILED" "$LOG_FILE"
+echo ""
 
-echo "===== ERROR MESSAGES =====" >> $REPORT
-grep "^ERROR" $LOG_FILE >> $REPORT
-echo "" >> $REPORT
+echo "===== ERROR MESSAGES ====="
+grep "^ERROR" "$LOG_FILE"
+echo ""
 
-echo "===== END REPORT =====" >> $REPORT
+echo "===== END REPORT ====="
+
+} > "$REPORT"

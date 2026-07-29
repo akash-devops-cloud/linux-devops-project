@@ -3,47 +3,50 @@
 REPORT="/home/akash_devops/linux-devops-project/reports/health_report.txt"
 LOG="/home/akash_devops/linux-devops-project/logs/system_health.log"
 
-echo "$(date) - Health check started" >> $LOG
+echo "$(date) - Health check started" >> "$LOG"
 
-echo "===== SYSTEM HEALTH REPORT =====" > $REPORT
+{
+echo "===== SYSTEM HEALTH REPORT ====="
 
-echo "" >> $REPORT
+echo ""
 
-echo "Hostname:" >> $REPORT
-hostname >> $REPORT
+echo "Hostname:"
+hostname
 
-echo "" >> $REPORT
+echo ""
 
-echo "Date:" >> $REPORT
-date >> $REPORT
+echo "Date:"
+date
 
-echo "" >> $REPORT
+echo ""
 
-echo "Uptime:" >> $REPORT
-uptime >> $REPORT
+echo "Uptime:"
+uptime
 
-echo "" >> $REPORT
+echo ""
 
-echo "Memory Usage:" >> $REPORT
-free -h >> $REPORT
+echo "Memory Usage:"
+free -h
 
-echo "" >> $REPORT
+echo ""
 
-echo "CPU Usage:" >> $REPORT
-top -bn1 | grep "Cpu(s)" >> $REPORT
+echo "CPU Usage:"
+top -bn1 | grep "Cpu(s)"
 
-echo "" >> $REPORT
+echo ""
 
-echo "Disk Usage:" >> $REPORT
-df -h >> $REPORT
+echo "Disk Usage:"
+df -h
 
-echo "" >> $REPORT
+echo ""
 
-echo "Running Processes:" >> $REPORT
-ps aux --sort=-%mem | head >> $REPORT
+echo "Running Processes:"
+ps aux --sort=-%mem | head
 
-echo "" >> $REPORT
+echo ""
 
-echo "===== END REPORT =====" >> $REPORT
+echo "===== END REPORT ====="
 
-echo "$(date) - Health check completed successfully" >> $LOG
+} > "$REPORT"
+
+echo "$(date) - Health check completed successfully" >> "$LOG"
