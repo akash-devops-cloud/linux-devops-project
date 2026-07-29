@@ -1,0 +1,24 @@
+name: Bash Script Validation
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  bash-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Bash Scripts
+        run: |
+          bash -n scripts/system_health.sh
+          bash -n scripts/backup.sh
+          bash -n scripts/cleanup.sh
+          bash -n scripts/log_monitor.sh
+
+      - name: Success Message
+        run: echo "All Bash scripts are valid."
