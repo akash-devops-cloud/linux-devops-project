@@ -13,6 +13,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Run ShellCheck
+        run: |
+          shellcheck scripts/*.sh
+
       - name: Validate Bash Scripts
         run: |
           bash -n scripts/system_health.sh
@@ -21,4 +28,4 @@ jobs:
           bash -n scripts/log_monitor.sh
 
       - name: Success Message
-        run: echo "All Bash scripts are valid."
+        run: echo "All Bash scripts passed validation."
